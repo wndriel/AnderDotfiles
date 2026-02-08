@@ -32,8 +32,6 @@ chmod +x install.sh
 ./install.sh
 ```
 
-*(Replace `SEU_USUARIO` with your actual GitHub username.)*
-
 ---
 
 ## 📁 Repository Structure
