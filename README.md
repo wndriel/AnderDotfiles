@@ -59,7 +59,3 @@ dotfiles/
 ```
 
 ---
-
-## 🤝 Credits & Inspiration
-
-Thanks to the Linux and Hyprland communities for the knowledge, tools, and inspiration that make setups like this possible.
