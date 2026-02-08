@@ -1,4 +1,4 @@
-# 🐧 My Dotfiles — Arch Linux + Hyprland
+#  My Dotfiles — Arch Linux + Hyprland
 
 Hi, I am **Hocks**, and my name is **Andriel**. I am currently learning **Linux and coding**, exploring how systems work, how software is built, and how I can shape my own digital environment. I enjoy experimenting, breaking things, fixing them, and gradually improving my skills.
 
@@ -10,7 +10,7 @@ This repository serves as both a **backup of my configurations** and a **record 
 
 ---
 
-## 🖥️ My Stack
+##  My Stack
 
 * **OS:** Arch Linux
 * **WM:** Hyprland
@@ -23,10 +23,10 @@ This repository serves as both a **backup of my configurations** and a **record 
 
 ---
 
-## 🚀 Installation
+##  Installation
 
 ```bash
-git clone https://github.com/SEU_USUARIO/dotfiles.git
+git clone https://github.com/Hocksz/HocksDotfiles
 cd dotfiles
 chmod +x install.sh
 ./install.sh
