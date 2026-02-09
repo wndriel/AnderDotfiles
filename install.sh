@@ -1,55 +1,121 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
-GREEN="\e[32m"; YELLOW="\e[33m"; RED="\e[31m"; RESET="\e[0m"
+CYAN="\e[36m"
+MAGENTA="\e[35m"
+GREEN="\e[32m"
+YELLOW="\e[33m"
+BLUE="\e[34m"
+BOLD="\e[1m"
+UNDERLINE="\e[4m"
+RESET="\e[0m"
 
-echo -e "${GREEN}=== Instalador de Dotfiles - Hyprland (Arch) ===${RESET}"
+echo -e "${MAGENTA}${BOLD}==>${RESET} ${BOLD}Initializing Hocks Hyprland Dotfiles${RESET}"
 
-# --- 1) ATUALIZAR SISTEMA ---
-echo -e "${YELLOW}Atualizando sistema...${RESET}"
+echo -e "\n${CYAN}[ 01/05 ]${RESET} ${BOLD}Updating system packages...${RESET}"
 sudo pacman -Syu --noconfirm
 
-# --- 2) INSTALAR PACOTES ---
-echo -e "${YELLOW}Instalando pacotes essenciais...${RESET}"
+echo -e "${CYAN}[ 02/05 ]${RESET} ${BOLD}Installing core dependencies...${RESET}"
+
+if ! command -v yay &>/dev/null; then
+  echo -e "${YELLOW}>>${RESET} yay not found. Installing yay..."
+  sudo pacman -S --noconfirm git base-devel
+  tmpdir=$(mktemp -d)
+  git clone https://aur.archlinux.org/yay.git "$tmpdir/yay"
+  (cd "$tmpdir/yay" && makepkg -si --noconfirm)
+  rm -rf "$tmpdir"
+fi
+
 sudo pacman -S --noconfirm \
-  hyprland waybar wofi kitty alacritty neovim git fastfetch btop cava \
-  swaylock swayidle brightnessctl pamixer playerctl \
-  xdg-desktop-portal-hyprland gamemode mangohud nwg-look qt5ct qt6ct \
-  pavucontrol starship thunar xfce4-settings wl-clipboard grim slurp \
-  swappy imagemagick ttf-jetbrains-mono-nerd noto-fonts ttf-font-awesome
+  hyprland \
+  waybar \
+  wofi \
+  kitty \
+  neovim \
+  git \
+  fastfetch \
+  btop \
+  cava \
+  hyprlock \
+  hypridle \
+  swaync \
+  wlogout \
+  brightnessctl \
+  pamixer \
+  playerctl \
+  pipewire pipewire-pulse wireplumber \
+  xdg-desktop-portal-hyprland \
+  xdg-desktop-portal-gtk \
+  gamemode \
+  mangohud \
+  nwg-look \
+  qt5ct qt6ct \
+  pavucontrol \
+  starship \
+  thunar \
+  xfce4-settings \
+  wl-clipboard \
+  grim slurp swappy \
+  imagemagick \
+  ttf-jetbrains-mono-nerd \
+  noto-fonts \
+  ttf-font-awesome \
+  chafa \
+  figlet
 
-# --- 3) BACKUP DAS CONFIGS ANTIGAS ---
+echo -e "${CYAN}[ AUR ]${RESET} Installing pywal-16..."
+yay -S --noconfirm python-pywal-16
+
 BACKUP_DIR="$HOME/.config_backup_$(date +%Y%m%d_%H%M%S)"
+
+echo -e "\n${BLUE}${BOLD}[ BACKUP ]${RESET} Stashing existing configs at: ${UNDERLINE}$BACKUP_DIR${RESET}"
 mkdir -p "$BACKUP_DIR"
-for dir in hypr waybar wofi kitty btop cava nvim starship swaync wlogout \
-           nwg-look qt5ct qt6ct; do
-  [ -d "$HOME/.config/$dir" ] && mv "$HOME/.config/$dir" "$BACKUP_DIR/"
-done
 
-# --- 4) COPIAR SUAS DOTFILES ---
-# agora a origem é a pasta .config dentro do repositório
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.config" && pwd)"
+if [ -d "$HOME/.config" ]; then
+  mv "$HOME/.config" "$BACKUP_DIR/"
+fi
 
-echo -e "${YELLOW}Copiando suas configurações...${RESET}"
-mkdir -p ~/.config
+echo -e "${BLUE}>>${RESET} System state preserved."
 
-cp -r "$SCRIPT_DIR"/hypr               ~/.config/
-cp -r "$SCRIPT_DIR"/waybar             ~/.config/
-cp -r "$SCRIPT_DIR"/wofi               ~/.config/
-cp -r "$SCRIPT_DIR"/kitty              ~/.config/
-cp -r "$SCRIPT_DIR"/btop               ~/.config/
-cp -r "$SCRIPT_DIR"/cava               ~/.config/
-cp -r "$SCRIPT_DIR"/nvim               ~/.config/
-cp -r "$SCRIPT_DIR"/swaync             ~/.config/
-cp -r "$SCRIPT_DIR"/wlogout            ~/.config/
-cp -r "$SCRIPT_DIR"/nwg-look           ~/.config/
-cp -r "$SCRIPT_DIR"/qt5ct              ~/.config/
-cp -r "$SCRIPT_DIR"/qt6ct              ~/.config/
-cp    "$SCRIPT_DIR"/starship.toml      ~/.config/
-cp    "$SCRIPT_DIR"/MangoHud.conf      ~/.config/ 2>/dev/null || true
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-# --- 5) FINALIZAÇÃO ---
-echo -e "${GREEN}========================================${RESET}"
-echo -e "${GREEN}Instalação concluída com sucesso! 🚀${RESET}"
-echo -e "${YELLOW}Backup das configs antigas em:${RESET} $BACKUP_DIR"
-echo -e "${GREEN}Reinicie o sistema para aplicar tudo.${RESET}"
+echo -e "\n${YELLOW}${BOLD}[ DEPLOY ]${RESET} Applying new configurations to ${BOLD}~/.config/${RESET}"
+
+mkdir -p "$HOME"
+cp -r "$REPO_DIR/.config" "$HOME/"
+
+echo -e "${GREEN}${BOLD}✔ Copied .config successfully${RESET}"
+
+echo ""
+
+figlet -f standard "SETUP FINALIZED"
+
+echo ""
+
+IMAGE="$REPO_DIR/Hocks.png"
+
+if command -v chafa >/dev/null 2>&1; then
+  if [ -f "$IMAGE" ]; then
+    chafa -f symbols --symbols braille -c none "$IMAGE"
+  else
+    echo -e "${YELLOW}Image not found at: $IMAGE${RESET}"
+  fi
+else
+  echo -e "${YELLOW}chafa not found. Install with: sudo pacman -S chafa${RESET}"
+fi
+
+echo ""
+echo -e "${GREEN}${BOLD}Hyprland environment has been successfully initialized.${RESET}"
+echo -e "${BOLD}Your dotfiles are now in place.${RESET}"
+
+echo -e "\n${MAGENTA}${BOLD}[ ACTION REQUIRED ]${RESET}"
+echo -e "A system reboot is required to apply all changes."
+echo -ne "Would you like to reboot now y/N: "
+read -r choice
+
+if [[ "$choice" =~ ^[Yy]$ ]]; then
+  echo -e "${MAGENTA}Rebooting...${RESET}"
+  systemctl reboot
+else
+  echo -e "${YELLOW}Please remember to reboot manually later.${RESET}"
+fi
