@@ -27,7 +27,7 @@ This repository serves as both a **backup of my configurations** and a **record 
 
 ```bash
 git clone https://github.com/Hocksz/HocksDotfiles
-cd dotfiles
+cd HocksDotfiles
 chmod +x install.sh
 ./install.sh
 ```
