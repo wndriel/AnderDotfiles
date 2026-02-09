@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -e
 
+
 GREEN="\e[32m"
 YELLOW="\e[33m"
 RED="\e[31m"
