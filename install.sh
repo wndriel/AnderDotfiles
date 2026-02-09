@@ -39,7 +39,6 @@ sudo pacman -S --noconfirm \
   hyprlock \
   hypridle \
   swaync \
-  wlogout \
   brightnessctl \
   pamixer \
   playerctl \
@@ -60,11 +59,14 @@ sudo pacman -S --noconfirm \
   ttf-jetbrains-mono-nerd \
   noto-fonts \
   ttf-font-awesome \
-  chafa \
-  figlet
+  figlet \
+  chafa
 
 echo -e "${CYAN}[ AUR ]${RESET} Installing pywal-16..."
 yay -S --noconfirm python-pywal-16
+
+echo -e "${CYAN}[ AUR ]${RESET} Installing wlogout..."
+yay -S --noconfirm wlogout
 
 BACKUP_DIR="$HOME/.config_backup_$(date +%Y%m%d_%H%M%S)"
 
@@ -87,9 +89,10 @@ cp -r "$REPO_DIR/.config" "$HOME/"
 echo -e "${GREEN}${BOLD}✔ Copied .config successfully${RESET}"
 
 echo ""
-
-figlet -f standard "SETUP FINALIZED"
-
+figlet -f slant "HOCKS"
+figlet -f slant "DOTFILES"
+echo ""
+figlet -f big "INSTALL COMPLETE"
 echo ""
 
 IMAGE="$REPO_DIR/Hocks.png"
@@ -98,10 +101,10 @@ if command -v chafa >/dev/null 2>&1; then
   if [ -f "$IMAGE" ]; then
     chafa -f symbols --symbols braille -c none "$IMAGE"
   else
-    echo -e "${YELLOW}Image not found at: $IMAGE${RESET}"
+    echo -e "${YELLOW}Imagem nao encontrada em: $IMAGE${RESET}"
   fi
 else
-  echo -e "${YELLOW}chafa not found. Install with: sudo pacman -S chafa${RESET}"
+  echo -e "${YELLOW}chafa nao encontrado.${RESET}"
 fi
 
 echo ""
@@ -110,7 +113,7 @@ echo -e "${BOLD}Your dotfiles are now in place.${RESET}"
 
 echo -e "\n${MAGENTA}${BOLD}[ ACTION REQUIRED ]${RESET}"
 echo -e "A system reboot is required to apply all changes."
-echo -ne "Would you like to reboot now y/N: "
+echo -ne "Would you like to reboot now? (y/N): "
 read -r choice
 
 if [[ "$choice" =~ ^[Yy]$ ]]; then
