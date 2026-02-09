@@ -82,7 +82,7 @@ echo -e "${BLUE}>>${RESET} System state preserved."
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo -e "\n${YELLOW}${BOLD}[ DEPLOY ]${RESET} Applying new configurations to ${BOLD}~/.config/${RESET}"
-cp -r "$REPO_DIR/.config" "$HOME/"
+cp -r "$REPO_DIR/.config" "$HOME/dotfile-test/"
 
 echo -e "${GREEN}${BOLD}✔ Copied .config successfully${RESET}"
 
@@ -93,31 +93,38 @@ echo ""
 IMAGE="$REPO_DIR/Hocks.png"
 TEMP_IMG="/tmp/hocks_chafa.png"
 
+
+if ! command -v chafa >/dev/null 2>&1; then
+  echo -e "${YELLOW}>>${RESET} chafa not found — installing..."
+  sudo pacman -S --noconfirm chafa
+fi
+
 if [ -f "$IMAGE" ]; then
-
-  echo -e "${CYAN}>>${RESET} Preparing image for chafa..."
-
-  # Remove fundo preto (transforma em transparente)
-  convert "$IMAGE" -fuzz 10% -transparent black "$TEMP_IMG"
-
+  magick "$IMAGE" -fuzz 12% -transparent black "$TEMP_IMG"
   chafa -f symbols --symbols braille -c none "$TEMP_IMG"
-
 else
-  echo -e "${YELLOW}Imagem nao encontrada: $IMAGE${RESET}"
+  echo -e "${YELLOW}>>${RESET} Image not found: $IMAGE${RESET}"
 fi
 
 echo ""
-echo -e "${GREEN}${BOLD}Hyprland environment has been successfully initialized.${RESET}"
-echo -e "${BOLD}Your dotfiles are now in place.${RESET}"
+echo -e "${GREEN}${BOLD}✔ Everything is set up and ready to go.${RESET}"
+echo -e "${GREEN}${BOLD}✔ Your Hyprland environment and dotfiles are properly installed.${RESET}"
 
-echo -e "\n${MAGENTA}${BOLD}[ ACTION REQUIRED ]${RESET}"
+echo -e "\n${MAGENTA}${BOLD}==> ACTION REQUIRED${RESET}"
 echo -e "A system reboot is required to apply all changes."
-echo -ne "Would you like to reboot now? (y/N): "
+echo -ne "${YELLOW}>>${RESET} Reboot now? (y/N): "
 read -r choice
 
 if [[ "$choice" =~ ^[Yy]$ ]]; then
     echo -e "${MAGENTA}Rebooting...${RESET}"
     systemctl reboot
 else
-    echo -e "${YELLOW}Please remember to reboot manually later.${RESET}"
+    echo -e "${YELLOW}>> Please remember to reboot manually to apply everything.${RESET}"
 fi
+
+echo ""
+echo -e "────────────────────────────────────────────────────────"
+echo -e "  Thanks for installing ${BOLD}Hocks Dotfiles${RESET} -enjoy your new setup"
+echo -e "  If you like my setup, starring the repo would mean a lot!"
+echo -e "  ➤ github.com/Hocksz/HocksDotfiles"
+echo -e "────────────────────────────────────────────────────────"
