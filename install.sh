@@ -91,9 +91,17 @@ figlet -f big "INSTALL COMPLETE"
 echo ""
 
 IMAGE="$REPO_DIR/Hocks.png"
+TEMP_IMG="/tmp/hocks_chafa.png"
 
 if [ -f "$IMAGE" ]; then
-  chafa -f symbols --symbols braille -c none "$IMAGE"
+
+  echo -e "${CYAN}>>${RESET} Preparing image for chafa..."
+
+  # Remove fundo preto (transforma em transparente)
+  convert "$IMAGE" -fuzz 10% -transparent black "$TEMP_IMG"
+
+  chafa -f symbols --symbols braille -c none "$TEMP_IMG"
+
 else
   echo -e "${YELLOW}Imagem nao encontrada: $IMAGE${RESET}"
 fi
