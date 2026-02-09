@@ -82,29 +82,20 @@ echo -e "${BLUE}>>${RESET} System state preserved."
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo -e "\n${YELLOW}${BOLD}[ DEPLOY ]${RESET} Applying new configurations to ${BOLD}~/.config/${RESET}"
-
-mkdir -p "$HOME"
 cp -r "$REPO_DIR/.config" "$HOME/"
 
 echo -e "${GREEN}${BOLD}✔ Copied .config successfully${RESET}"
 
-echo ""
-figlet -f slant "HOCKS"
-figlet -f slant "DOTFILES"
 echo ""
 figlet -f big "INSTALL COMPLETE"
 echo ""
 
 IMAGE="$REPO_DIR/Hocks.png"
 
-if command -v chafa >/dev/null 2>&1; then
-  if [ -f "$IMAGE" ]; then
-    chafa -f symbols --symbols braille -c none "$IMAGE"
-  else
-    echo -e "${YELLOW}Imagem nao encontrada em: $IMAGE${RESET}"
-  fi
+if [ -f "$IMAGE" ]; then
+  chafa -f symbols --symbols braille -c none "$IMAGE"
 else
-  echo -e "${YELLOW}chafa nao encontrado.${RESET}"
+  echo -e "${YELLOW}Imagem nao encontrada: $IMAGE${RESET}"
 fi
 
 echo ""
@@ -117,8 +108,8 @@ echo -ne "Would you like to reboot now? (y/N): "
 read -r choice
 
 if [[ "$choice" =~ ^[Yy]$ ]]; then
-  echo -e "${MAGENTA}Rebooting...${RESET}"
-  systemctl reboot
+    echo -e "${MAGENTA}Rebooting...${RESET}"
+    systemctl reboot
 else
-  echo -e "${YELLOW}Please remember to reboot manually later.${RESET}"
+    echo -e "${YELLOW}Please remember to reboot manually later.${RESET}"
 fi
